@@ -1,0 +1,21 @@
+{
+  "name": "website-best-out-of-waste",
+  "version": "1.0.0",
+  "description": "Best Out of Waste creative website with Vercel Speed Insights",
+  "main": "index.js",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  },
+  "devDependencies": {
+    "vite": "^8.1.4"
+  }
+}
