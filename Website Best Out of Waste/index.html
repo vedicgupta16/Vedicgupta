@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Out of Waste — My Creative Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection { background: #d97706; color: #fff; }
+        body { background: #09090b; font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fbbf24, #d97706, #b45309);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-green {
+            background: linear-gradient(135deg, #34d399, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover { transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { border-color: rgba(217, 119, 6, 0.3); transform: translateY(-6px); box-shadow: 0 20px 40px -15px rgba(217, 119, 6, 0.1); }
+
+        .img-placeholder {
+            background: rgba(39, 39, 42, 0.8);
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            transition: all 300ms ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .img-placeholder:hover {
+            border-color: rgba(217, 119, 6, 0.4);
+            background: rgba(39, 39, 42, 1);
+        }
+        .img-placeholder.has-image {
+            border-style: solid;
+            border-color: rgba(217, 119, 6, 0.2);
+            background-size: cover;
+            background-position: center;
+        }
+        .img-placeholder.has-image .placeholder-content { opacity: 0; }
+        .img-placeholder.has-image:hover .placeholder-content { opacity: 1; background: rgba(0,0,0,0.6); }
+        .placeholder-content { transition: opacity 300ms ease; }
+
+        .toast-enter { animation: toastIn 400ms ease forwards; }
+        .toast-exit { animation: toastOut 400ms ease forwards; }
+        @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes toastOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+
+        .fade-in { animation: fadeIn 600ms ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #d97706 !important;
+            box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15);
+        }
+
+        .star-rating iconify-icon { cursor: pointer; transition: all 150ms ease; }
+        .star-rating iconify-icon:hover { transform: scale(1.2); }
+
+        .feedback-card, .idea-card { animation: fadeIn 400ms ease forwards; }
+
+        .nav-link { transition: color 150ms ease; }
+        .nav-link:hover { color: #fbbf24; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .counter { font-variant-numeric: tabular-nums; }
+
+        /* Hero specific */
+        .hero-float-1 { animation: float1 6s ease-in-out infinite; }
+        .hero-float-2 { animation: float2 8s ease-in-out infinite; }
+        .hero-float-3 { animation: float3 7s ease-in-out infinite; }
+        .hero-float-4 { animation: float4 9s ease-in-out infinite; }
+
+        @keyframes float1 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+        @keyframes float2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(-3deg); } }
+        @keyframes float3 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(8deg); } }
+        @keyframes float4 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-6deg); } }
+
+        .hero-grid-bg {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-glow-1 {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(217,119,6,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 10%; left: -10%;
+            pointer-events: none;
+        }
+        .hero-glow-2 {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(52,211,153,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: 10%; right: -5%;
+            pointer-events: none;
+        }
+
+        .marquee-track {
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        .hero-img-card {
+            transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hero-img-card:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .material-tag {
+            transition: all 200ms ease;
+        }
+        .material-tag:hover {
+            background: rgba(217, 119, 6, 0.15);
+            border-color: rgba(217, 119, 6, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-24 right-6 z-[100] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-panel h-20 flex items-center">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center">
+                    <iconify-icon icon="lucide:recycle" class="text-black text-lg"></iconify-icon>
+                </div>
+                <span class="font-heading text-sm font-bold tracking-wide uppercase">Best Out of Waste</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link text-sm font-medium text-zinc-400">About</a>
+                <a href="#gallery" class="nav-link text-sm font-medium text-zinc-400">Gallery</a>
+                <a href="#feedback" class="nav-link text-sm font-medium text-zinc-400">Feedback</a>
+                <a href="#ideas" class="nav-link text-sm font-medium text-zinc-400">Submit Idea</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-zinc-400 hover:text-white transition-colors">
+                <iconify-icon icon="lucide:menu" class="text-2xl"></iconify-icon>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="mobileMenuOverlay"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-64 bg-zinc-900 border-l border-white/5 p-8 pt-24 flex flex-col gap-6">
+            <a href="#about" class="nav-link text-sm font-medium text-zinc-400 mobile-link">About</a>
+            <a href="#gallery" class="nav-link text-sm font-medium text-zinc-400 mobile-link">Gallery</a>
+            <a href="#feedback" class="nav-link text-sm font-medium text-zinc-400 mobile-link">Feedback</a>
+            <a href="#ideas" class="nav-link text-sm font-medium text-zinc-400 mobile-link">Submit Idea</a>
+        </div>
+    </div>
+
+    <!-- ============ NEW HERO SECTION ============ -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden hero-grid-bg">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+
+        <div class="max-w-7xl mx-auto w-full px-6 pt-20">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-80px)]">
+
+                <!-- Left: Text Content -->
+                <div class="relative z-10 order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-2 mb-8">
+                        <iconify-icon icon="lucide:sparkles" class="text-amber-500 text-sm"></iconify-icon>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-500 font-heading">Turning Trash into Treasure</span>
+                    </div>
+
+                    <h1 class="font-heading text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
+                        I Create Art<br>
+                        From <span class="text-gradient">Waste</span><br>
+                        <span class="text-zinc-500">You Throw Away</span>
+                    </h1>
+
+                    <p class="text-zinc-400 font-light text-base md:text-lg max-w-lg mb-10 leading-relaxed">
+                        Every bottle, newspaper, and old cloth has a second life waiting. Explore my upcycled creations — and share your own ideas to make the world a little greener.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <a href="#gallery" class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition-all duration-150 hover:shadow-lg hover:shadow-amber-500/20">
+                            Explore My Work
+                            <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                        </a>
+                        <a href="#ideas" class="inline-flex items-center justify-center gap-2 border border-white/10 hover:border-amber-500/30 text-white text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition-colors duration-150">
+                            <iconify-icon icon="lucide:lightbulb" class="text-amber-500 text-sm"></iconify-icon>
+                            Share an Idea
+                        </a>
+                    </div>
+
+                    <!-- Material Tags -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="material-tag text-[11px] font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/5 text-zinc-500 cursor-default">🥤 Plastic</span>
+                        <span class="material-tag text-[11px] font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/5 text-zinc-500 cursor-default">📰 Paper</span>
+                        <span class="material-tag text-[11px] font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/5 text-zinc-500 cursor-default">👖 Fabric</span>
+                        <span class="material-tag text-[11px] font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/5 text-zinc-500 cursor-default">🫙 Glass</span>
+                        <span class="material-tag text-[11px] font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/5 text-zinc-500 cursor-default">🥫 Metal</span>
+                        <span class="material-tag text-[11px] font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/5 text-zinc-500 cursor-default">💿 CDs</span>
+                    </div>
+                </div>
+
+                <!-- Right: Floating Image Cards -->
+                <div class="relative order-1 lg:order-2 flex justify-center items-center min-h-[400px] lg:min-h-[600px]">
+                    <!-- Card 1 - Large center -->
+                    <div class="hero-img-card hero-float-1 absolute w-56 h-72 md:w-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border border-white/5 z-[4]" style="transform: rotate(-3deg);">
+                        <img src="https://picsum.photos/seed/bottle-planter-art/400/500.jpg" alt="Bottle Planter" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                            <p class="text-xs font-bold uppercase tracking-widest text-amber-500 font-heading">Domino</p>
+                            <p class="text-sm font-semibold font-heading">Maze</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 - Top right -->
+                    <div class="hero-img-card hero-float-2 absolute w-40 h-52 md:w-48 md:h-60 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border border-white/5 z-[3]" style="top: 5%; right: 5%; transform: rotate(6deg);">
+                        <img src="https://picsum.photos/seed/newspaper-basket-craft/350/450.jpg" alt="Newspaper Basket" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                            <p class="text-xs font-bold uppercase tracking-widest text-amber-500 font-heading">Paper</p>
+                            <p class="text-sm font-semibold font-heading">Animal Figures</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 - Bottom left -->
+                    <div class="hero-img-card hero-float-3 absolute w-44 h-56 md:w-52 md:h-64 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border border-white/5 z-[2]" style="bottom: 5%; left: 2%; transform: rotate(-8deg);">
+                        <img src="https://picsum.photos/seed/denim-bag-diy/380/480.jpg" alt="Crayon Set" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                            <p class="text-xs font-bold uppercase tracking-widest text-amber-500 font-heading">Wax</p>
+                            <p class="text-sm font-semibold font-heading">Crayon Set</p>
+                        </div>
+                    </div>
+
+                    <!-- Background accent circle -->
+                    <div class="absolute w-80 h-80 rounded-full border border-amber-500/5 pointer-events-none"></div>
+                    <div class="absolute w-[500px] h-[500px] rounded-full border border-white/[0.02] pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrolling Marquee Bar -->
+        <div class="absolute bottom-0 left-0 right-0 border-t border-white/5 bg-zinc-950/80 backdrop-blur-sm py-3 overflow-hidden">
+            <div class="marquee-track flex items-center gap-8 whitespace-nowrap" style="width: max-content;">
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:recycle" class="text-amber-500/50"></iconify-icon> Reduce</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:repeat" class="text-amber-500/50"></iconify-icon> Reuse</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:arrow-up-right" class="text-amber-500/50"></iconify-icon> Upcycle</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:leaf" class="text-emerald-500/50"></iconify-icon> Sustain</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:heart" class="text-amber-500/50"></iconify-icon> Create</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:sparkles" class="text-amber-500/50"></iconify-icon> Transform</span>
+                <span class="text-zinc-800">✦</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:recycle" class="text-amber-500/50"></iconify-icon> Reduce</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:repeat" class="text-amber-500/50"></iconify-icon> Reuse</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:arrow-up-right" class="text-amber-500/50"></iconify-icon> Upcycle</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:leaf" class="text-emerald-500/50"></iconify-icon> Sustain</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:heart" class="text-amber-500/50"></iconify-icon> Create</span>
+                <span class="text-zinc-800">✦</span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 font-heading flex items-center gap-3"><iconify-icon icon="lucide:sparkles" class="text-amber-500/50"></iconify-icon> Transform</span>
+                <span class="text-zinc-800">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="border-y border-white/5 bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <p class="text-3xl md:text-4xl font-bold text-amber-500 counter font-heading" data-target="7">0</p>
+                <p class="text-xs font-medium uppercase tracking-widest text-zinc-500 mt-1">Projects Made</p>
+            </div>
+            <div>
+                <p class="text-3xl md:text-4xl font-bold text-amber-500 counter font-heading" data-target="50">0</p>
+                <p class="text-xs font-medium uppercase tracking-widest text-zinc-500 mt-1">kg Waste Recycled</p>
+            </div>
+            <div>
+                <p class="text-3xl md:text-4xl font-bold text-amber-500 counter font-heading" data-target="12">0</p>
+                <p class="text-xs font-medium uppercase tracking-widest text-zinc-500 mt-1">Materials Used</p>
+            </div>
+            <div>
+                <p class="text-3xl md:text-4xl font-bold text-amber-500 counter font-heading" data-target="4">0</p>
+                <p class="text-xs font-medium uppercase tracking-widest text-zinc-500 mt-1">Months of Work</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-amber-500 mb-4 font-heading">My Story</p>
+                    <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6">Why I Started<br>This Journey</h2>
+                    <div class="space-y-4 text-zinc-400 font-light leading-relaxed">
+                        <p>I've always been fascinated by the idea that something considered "waste" can be transformed into something beautiful and useful. It started one rainy afternoon when I looked at a pile of empty plastic bottles and thought — what if these could be more?</p>
+                        <p>That single thought led me down a rabbit hole of creativity. From bottle planters to newspaper baskets, from old denim bags to CD mosaic art — every piece I create tells a story of transformation and sustainability.</p>
+                        <p>This website is my digital gallery where I document each creation, the materials I used, and the process behind it. I hope it inspires you to look at your "waste" differently too.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mt-8">
+                        <span class="text-xs font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/10 text-zinc-400">Upcycling</span>
+                        <span class="text-xs font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/10 text-zinc-400">Sustainability</span>
+                        <span class="text-xs font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/10 text-zinc-400">DIY Crafts</span>
+                        <span class="text-xs font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/10 text-zinc-400">Zero Waste</span>
+                        <span class="text-xs font-medium uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/10 text-zinc-400">Art from Trash</span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/craft-workspace-desk/700/500.jpg" alt="My workspace" class="w-full h-96 lg:h-[500px] object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute -bottom-6 -left-6 glass-panel rounded-xl p-5 hidden lg:block">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:heart" class="text-amber-500"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold font-heading">Made with Love</p>
+                                <p class="text-xs text-zinc-500">Every piece is handcrafted</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-500 mb-4 font-heading">My Creations</p>
+                <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4">Project Gallery</h2>
+                <p class="text-zinc-400 font-light max-w-2xl mx-auto">Click on any image placeholder to upload your own photo. Each block is ready for you to personalize with your creation's picture.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="filter-btn active text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border border-amber-500 bg-amber-500/10 text-amber-500 transition-all duration-150 font-heading" data-filter="all">All</button>
+                <button class="filter-btn text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border border-white/10 text-zinc-400 hover:border-amber-500/30 transition-all duration-150 font-heading" data-filter="plastic">Plastic</button>
+                <button class="filter-btn text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border border-white/10 text-zinc-400 hover:border-amber-500/30 transition-all duration-150 font-heading" data-filter="paper">Paper</button>
+                <button class="filter-btn text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border border-white/10 text-zinc-400 hover:border-amber-500/30 transition-all duration-150 font-heading" data-filter="fabric">Wax</button>
+                <button class="filter-btn text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border border-white/10 text-zinc-400 hover:border-amber-500/30 transition-all duration-150 font-heading" data-filter="metal">Domino</button>
+                <button class="filter-btn text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full border border-white/10 text-zinc-400 hover:border-amber-500/30 transition-all duration-150 font-heading" data-filter="glass">Cardboard</button>
+            </div>
+
+            <div id="galleryGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="gallery-card card-hover rounded-xl border border-white/5 overflow-hidden bg-zinc-900/40" data-category="plastic">
+                    <div class="img-placeholder h-64 flex items-center justify-center rounded-none" data-slot="item-1" onclick="uploadImage(this)">
+                        <div class="placeholder-content flex flex-col items-center gap-2 text-zinc-600">
+                            <iconify-icon icon="lucide:image-plus" class="text-3xl"></iconify-icon>
+                            <span class="text-xs font-medium uppercase tracking-wider">Click to Add Image</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full font-heading">Cardboard</span>
+                            <span class="text-xs text-zinc-600">Easy</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold tracking-tight mb-2">Science Kit</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">Transformed a 2L plastic bottle into a self-watering planter. Cut the bottle in half, inverted the top, and added a cotton wick for capillary action.</p>
+                        <div class="flex items-center gap-2 text-xs text-zinc-600">
+                            <iconify-icon icon="lucide:clock" class="text-sm"></iconify-icon>
+                            <span>30 mins</span>
+                            <span class="text-zinc-700">•</span>
+                            <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+                            <span>1 Bottle, Scissors, Cotton</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card card-hover rounded-xl border border-white/5 overflow-hidden bg-zinc-900/40" data-category="paper">
+                    <div class="img-placeholder h-64 flex items-center justify-center rounded-none" data-slot="item-2" onclick="uploadImage(this)">
+                        <div class="placeholder-content flex flex-col items-center gap-2 text-zinc-600">
+                            <iconify-icon icon="lucide:image-plus" class="text-3xl"></iconify-icon>
+                            <span class="text-xs font-medium uppercase tracking-wider">Click to Add Image</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full font-heading">Cardboard</span>
+                            <span class="text-xs text-zinc-600">Medium</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold tracking-tight mb-2">Hologram Projecter</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">Rolled old newspapers into tight tubes, wove them into a sturdy basket, and sealed with mod podge. Perfect for organizing desk supplies.</p>
+                        <div class="flex items-center gap-2 text-xs text-zinc-600">
+                            <iconify-icon icon="lucide:clock" class="text-sm"></iconify-icon>
+                            <span>2 hours</span>
+                            <span class="text-zinc-700">•</span>
+                            <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+                            <span>Newspapers, Glue, Scissors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card card-hover rounded-xl border border-white/5 overflow-hidden bg-zinc-900/40" data-category="fabric">
+                    <div class="img-placeholder h-64 flex items-center justify-center rounded-none" data-slot="item-3" onclick="uploadImage(this)">
+                        <div class="placeholder-content flex flex-col items-center gap-2 text-zinc-600">
+                            <iconify-icon icon="lucide:image-plus" class="text-3xl"></iconify-icon>
+                            <span class="text-xs font-medium uppercase tracking-wider">Click to Add Image</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full font-heading">Hard Cardboard</span>
+                            <span class="text-xs text-zinc-600">Medium</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold tracking-tight mb-2">Projecter</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">Upcycled old torn jeans into a trendy tote bag. Used the leg sections, added pockets from other parts, and decorated with fabric paint.</p>
+                        <div class="flex items-center gap-2 text-xs text-zinc-600">
+                            <iconify-icon icon="lucide:clock" class="text-sm"></iconify-icon>
+                            <span>3 hours</span>
+                            <span class="text-zinc-700">•</span>
+                            <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+                            <span>Old Jeans, Needle, Thread</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card card-hover rounded-xl border border-white/5 overflow-hidden bg-zinc-900/40" data-category="Wax">
+                    <div class="img-placeholder h-64 flex items-center justify-center rounded-none" data-slot="item-4" onclick="uploadImage(this)">
+                        <div class="placeholder-content flex flex-col items-center gap-2 text-zinc-600">
+                            <iconify-icon icon="lucide:image-plus" class="text-3xl"></iconify-icon>
+                            <span class="text-xs font-medium uppercase tracking-wider">Click to Add Image</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full font-heading">Wax</span>
+                            <span class="text-xs text-zinc-600">Medium</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold tracking-tight mb-2">Crayon Set</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">Melted broken crayons, poured the liquid into a mold, and let it cool to form a new crayon.</p>
+                        <div class="flex items-center gap-2 text-xs text-zinc-600">
+                            <iconify-icon icon="lucide:clock" class="text-sm"></iconify-icon>
+                            <span>1hr 20mins</span>
+                            <span class="text-zinc-700">•</span>
+                            <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+                            <span>Cardboard, Wax, Paper</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-card card-hover rounded-xl border border-white/5 overflow-hidden bg-zinc-900/40" data-category="metal">
+                    <div class="img-placeholder h-64 flex items-center justify-center rounded-none" data-slot="item-5" onclick="uploadImage(this)">
+                        <div class="placeholder-content flex flex-col items-center gap-2 text-zinc-600">
+                            <iconify-icon icon="lucide:image-plus" class="text-3xl"></iconify-icon>
+                            <span class="text-xs font-medium uppercase tracking-wider">Click to Add Image</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full font-heading">Sweet box</span>
+                            <span class="text-xs text-zinc-600">Hard</span>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold tracking-tight mb-2">Maze</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">Collected empty aluminium cans, cut them into strips of varying lengths, painted them, and hung from a metal ring with fishing line.</p>
+                        <div class="flex items-center gap-2 text-xs text-zinc-600">
+                            <iconify-icon icon="lucide:clock" class="text-sm"></iconify-icon>
+                            <span>1.5 hours</span>
+                            <span class="text-zinc-700">•</span>
+                            <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+                            <span>Cans, Wire, Paint, Ring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-500 mb-4 font-heading">How I Work</p>
+                <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">My Creative Process</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="w-16 h-16 rounded-full bg-zinc-800 border border-white/5 flex items-center justify-center mx-auto mb-5 group-hover:bg-amber-500/10 group-hover:border-amber-500/20 transition-all duration-300">
+                        <iconify-icon icon="lucide:search" class="text-amber-500 text-xl"></iconify-icon>
+                    </div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-2 font-heading">Step 01</div>
+                    <h3 class="font-heading text-base font-semibold tracking-tight mb-2">Collect</h3>
+                    <p class="text-sm text-zinc-500 font-light">Gather waste materials — bottles, paper, fabric, cans, jars — anything destined for the bin.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 rounded-full bg-zinc-800 border border-white/5 flex items-center justify-center mx-auto mb-5 group-hover:bg-amber-500/10 group-hover:border-amber-500/20 transition-all duration-300">
+                        <iconify-icon icon="lucide:lightbulb" class="text-amber-500 text-xl"></iconify-icon>
+                    </div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-2 font-heading">Step 02</div>
+                    <h3 class="font-heading text-base font-semibold tracking-tight mb-2">Ideate</h3>
+                    <p class="text-sm text-zinc-500 font-light">Research and brainstorm what the material could become — considering form, function, and aesthetics.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 rounded-full bg-zinc-800 border border-white/5 flex items-center justify-center mx-auto mb-5 group-hover:bg-amber-500/10 group-hover:border-amber-500/20 transition-all duration-300">
+                        <iconify-icon icon="lucide:hammer" class="text-amber-500 text-xl"></iconify-icon>
+                    </div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-2 font-heading">Step 03</div>
+                    <h3 class="font-heading text-base font-semibold tracking-tight mb-2">Create</h3>
+                    <p class="text-sm text-zinc-500 font-light">Cut, paint, glue, weave, mold — transform the raw waste into the envisioned product with patience.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 rounded-full bg-zinc-800 border border-white/5 flex items-center justify-center mx-auto mb-5 group-hover:bg-amber-500/10 group-hover:border-amber-500/20 transition-all duration-300">
+                        <iconify-icon icon="lucide:camera" class="text-amber-500 text-xl"></iconify-icon>
+                    </div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-2 font-heading">Step 04</div>
+                    <h3 class="font-heading text-base font-semibold tracking-tight mb-2">Document</h3>
+                    <p class="text-sm text-zinc-500 font-light">Photograph the final piece and share the process here — to inspire others to try it themselves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-amber-500 mb-4 font-heading">Your Thoughts</p>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold tracking-tight mb-4">Share Your Feedback</h2>
+                    <p class="text-zinc-400 font-light mb-8">I'd love to hear what you think about my creations. Your feedback helps me improve and motivates me to keep going.</p>
+
+                    <form id="feedbackForm" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Your Name *</label>
+                                <input type="text" id="fbName" required placeholder="Enter your name" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white placeholder-zinc-600 transition-all duration-150">
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Email (Optional)</label>
+                                <input type="email" id="fbEmail" placeholder="your@email.com" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white placeholder-zinc-600 transition-all duration-150">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Which project are you reviewing?</label>
+                            <select id="fbProject" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white transition-all duration-150">
+                                <option value="general">General Feedback</option>
+                                <option value="Bottle Planter">Bottle Planter</option>
+                                <option value="Newspaper Basket">Newspaper Basket</option>
+                                <option value="Denim Tote Bag">Denim Tote Bag</option>
+                                <option value="Jar Candle Holders">Jar Candle Holders</option>
+                                <option value="Can Wind Chime">Can Wind Chime</option>
+                                <option value="CD Mosaic Coaster">CD Mosaic Coaster</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-3 block font-heading">Rating *</label>
+                            <div class="star-rating flex gap-1" id="starRating">
+                                <iconify-icon icon="lucide:star" class="text-2xl text-zinc-700" data-star="1"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-2xl text-zinc-700" data-star="2"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-2xl text-zinc-700" data-star="3"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-2xl text-zinc-700" data-star="4"></iconify-icon>
+                                <iconify-icon icon="lucide:star" class="text-2xl text-zinc-700" data-star="5"></iconify-icon>
+                            </div>
+                            <input type="hidden" id="fbRating" value="0">
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Your Feedback *</label>
+                            <textarea id="fbMessage" required rows="4" placeholder="Tell me what you liked, what could be improved, or any suggestions..." class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white placeholder-zinc-600 resize-none transition-all duration-150"></textarea>
+                        </div>
+                        <button type="submit" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition-colors duration-150 font-heading">
+                            <iconify-icon icon="lucide:send" class="text-sm"></iconify-icon>
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-heading text-lg font-semibold tracking-tight">Recent Feedback</h3>
+                        <span id="feedbackCount" class="text-xs text-zinc-600">0 reviews</span>
+                    </div>
+                    <div id="feedbackList" class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                        <div id="emptyFeedback" class="text-center py-16">
+                            <iconify-icon icon="lucide:message-circle" class="text-4xl text-zinc-800 mb-4"></iconify-icon>
+                            <p class="text-sm text-zinc-600">No feedback yet. Be the first to share your thoughts!</p>
+                        </div>
+                    </div>
+                    <button id="clearFeedbackBtn" class="hidden mt-4 text-xs text-zinc-600 hover:text-red-400 transition-colors duration-150">
+                        <iconify-icon icon="lucide:trash-2" class="text-sm mr-1"></iconify-icon>
+                        Clear All Feedback
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Idea Submission Section -->
+    <section id="ideas" class="py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="order-2 lg:order-1">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-heading text-lg font-semibold tracking-tight">Community Ideas</h3>
+                        <span id="ideaCount" class="text-xs text-zinc-600">0 ideas</span>
+                    </div>
+                    <div id="ideaList" class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                        <div id="emptyIdeas" class="text-center py-16">
+                            <iconify-icon icon="lucide:lightbulb" class="text-4xl text-zinc-800 mb-4"></iconify-icon>
+                            <p class="text-sm text-zinc-600">No ideas submitted yet. Share your best out of waste idea!</p>
+                        </div>
+                    </div>
+                    <button id="clearIdeasBtn" class="hidden mt-4 text-xs text-zinc-600 hover:text-red-400 transition-colors duration-150">
+                        <iconify-icon icon="lucide:trash-2" class="text-sm mr-1"></iconify-icon>
+                        Clear All Ideas
+                    </button>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-amber-500 mb-4 font-heading">Got an Idea?</p>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold tracking-tight mb-4">Submit a Best Out of Waste Idea</h2>
+                    <p class="text-zinc-400 font-light mb-8">Have a creative idea for turning waste into something amazing? Share it here and I might try to recreate it and feature it on this website!</p>
+
+                    <form id="ideaForm" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Your Name *</label>
+                                <input type="text" id="ideaName" required placeholder="Enter your name" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white placeholder-zinc-600 transition-all duration-150">
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Waste Material *</label>
+                                <select id="ideaMaterial" required class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white transition-all duration-150">
+                                    <option value="">Select material</option>
+                                    <option value="Plastic Bottles">Plastic Bottles</option>
+                                    <option value="Newspaper/Paper">Newspaper/Paper</option>
+                                    <option value="Old Clothes/Fabric">Old Clothes/Fabric</option>
+                                    <option value="Glass Jars/Bottles">Glass Jars/Bottles</option>
+                                    <option value="Metal Cans/Tins">Metal Cans/Tins</option>
+                                    <option value="Cardboard Boxes">Cardboard Boxes</option>
+                                    <option value="Old CDs/DVDs">Old CDs/DVDs</option>
+                                    <option value="E-Waste">E-Waste</option>
+                                    <option value="Tyres/Rubber">Tyres/Rubber</option>
+                                    <option value="Wood Scraps">Wood Scraps</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Idea Title *</label>
+                            <input type="text" id="ideaTitle" required placeholder="E.g., Pencil Holder from Tin Cans" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white placeholder-zinc-600 transition-all duration-150">
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Describe Your Idea *</label>
+                            <textarea id="ideaDescription" required rows="5" placeholder="Explain step by step how to make this item from waste. What materials are needed? How long does it take? What's the final product?" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm text-white placeholder-zinc-600 resize-none transition-all duration-150"></textarea>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Difficulty Level</label>
+                            <div class="flex gap-3">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="ideaDifficulty" value="Easy" class="accent-amber-500" checked>
+                                    <span class="text-sm text-zinc-400">Easy</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="ideaDifficulty" value="Medium" class="accent-amber-500">
+                                    <span class="text-sm text-zinc-400">Medium</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="ideaDifficulty" value="Hard" class="accent-amber-500">
+                                    <span class="text-sm text-zinc-400">Hard</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-2 block font-heading">Attach Reference Image (Optional)</label>
+                            <div class="img-placeholder h-32 flex items-center justify-center rounded-lg" data-slot="idea-image" onclick="uploadIdeaImage(this)">
+                                <div class="placeholder-content flex flex-col items-center gap-2 text-zinc-600">
+                                    <iconify-icon icon="lucide:upload" class="text-xl"></iconify-icon>
+                                    <span class="text-xs">Click to upload reference image</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="ideaImage" value="">
+                        </div>
+                        <button type="submit" class="inline-flex items-center gap-2 bg-white hover:bg-zinc-200 text-black text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition-colors duration-150 font-heading">
+                            <iconify-icon icon="lucide:lightbulb" class="text-sm"></iconify-icon>
+                            Submit Idea
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center">
+                            <iconify-icon icon="lucide:recycle" class="text-black text-lg"></iconify-icon>
+                        </div>
+                        <span class="font-heading text-sm font-bold tracking-wide uppercase">Best Out of Waste</span>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">A personal project documenting my journey of turning everyday waste into creative, useful, and beautiful objects.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4">Quick Links</h4>
+                    <div class="space-y-3">
+                        <a href="#about" class="block text-sm text-zinc-400 hover:text-amber-500 transition-colors duration-150">About Me</a>
+                        <a href="#gallery" class="block text-sm text-zinc-400 hover:text-amber-500 transition-colors duration-150">Project Gallery</a>
+                        <a href="#feedback" class="block text-sm text-zinc-400 hover:text-amber-500 transition-colors duration-150">Give Feedback</a>
+                        <a href="#ideas" class="block text-sm text-zinc-400 hover:text-amber-500 transition-colors duration-150">Submit an Idea</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4">Materials I Love</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs text-zinc-500 border border-white/5 px-3 py-1.5 rounded-full">Plastic Bottles</span>
+                        <span class="text-xs text-zinc-500 border border-white/5 px-3 py-1.5 rounded-full">Newspaper</span>
+                        <span class="text-xs text-zinc-500 border border-white/5 px-3 py-1.5 rounded-full">Old Jeans</span>
+                        <span class="text-xs text-zinc-500 border border-white/5 px-3 py-1.5 rounded-full">Glass Jars</span>
+                        <span class="text-xs text-zinc-500 border border-white/5 px-3 py-1.5 rounded-full">Aluminium Cans</span>
+                        <span class="text-xs text-zinc-500 border border-white/5 px-3 py-1.5 rounded-full">CDs & DVDs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-zinc-600">© 2025 Best Out of Waste. Made with <iconify-icon icon="lucide:heart" class="text-amber-500 align-middle"></iconify-icon> and recycled materials.</p>
+                <p class="text-xs text-zinc-700 font-heading tracking-wider">Reduce · Reuse · Upcycle</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="galleryFileInput" accept="image/*" class="hidden">
+    <input type="file" id="ideaFileInput" accept="image/*" class="hidden">
+
+    <script>
+        // ===== TOAST =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const icons = { success: 'lucide:check-circle', error: 'lucide:alert-circle', info: 'lucide:info' };
+            const colors = { success: 'border-green-500/30 bg-green-500/10', error: 'border-red-500/30 bg-red-500/10', info: 'border-amber-500/30 bg-amber-500/10' };
+            const iconColors = { success: 'text-green-500', error: 'text-red-500', info: 'text-amber-500' };
+            toast.className = `toast-enter glass-panel rounded-lg border ${colors[type]} px-5 py-4 flex items-center gap-3 min-w-[300px] max-w-[400px]`;
+            toast.innerHTML = `<iconify-icon icon="${icons[type]}" class="${iconColors[type]} text-xl flex-shrink-0"></iconify-icon><p class="text-sm text-zinc-300 font-light">${message}</p>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('toast-enter'); toast.classList.add('toast-exit'); setTimeout(() => toast.remove(), 400); }, 3500);
+        }
+
+        // ===== MOBILE MENU =====
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        document.getElementById('mobileMenuOverlay').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // ===== GALLERY IMAGE UPLOAD =====
+        let currentImageSlot = null;
+        const galleryFileInput = document.getElementById('galleryFileInput');
+
+        function uploadImage(el) { currentImageSlot = el; galleryFileInput.click(); }
+
+        galleryFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file || !currentImageSlot) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                currentImageSlot.style.backgroundImage = `url(${ev.target.result})`;
+                currentImageSlot.classList.add('has-image');
+                localStorage.setItem(currentImageSlot.dataset.slot, ev.target.result);
+                showToast('Image uploaded successfully!', 'success');
+            };
+            reader.readAsDataURL(file);
+            this.value = '';
+        });
+
+        document.querySelectorAll('.img-placeholder[data-slot]').forEach(el => {
+            if (el.dataset.slot !== 'idea-image') {
+                const saved = localStorage.getItem(el.dataset.slot);
+                if (saved) { el.style.backgroundImage = `url(${saved})`; el.classList.add('has-image'); }
+            }
+        });
+
+        // ===== IDEA IMAGE =====
+        let ideaImageData = '';
+        const ideaFileInput = document.getElementById('ideaFileInput');
+        function uploadIdeaImage() { ideaFileInput.click(); }
+        ideaFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                ideaImageData = ev.target.result;
+                const ph = document.querySelector('[data-slot="idea-image"]');
+                ph.style.backgroundImage = `url(${ev.target.result})`;
+                ph.classList.add('has-image');
+                showToast('Reference image attached!', 'success');
+            };
+            reader.readAsDataURL(file);
+            this.value = '';
+        });
+
+        // ===== STAR RATING =====
+        const stars = document.querySelectorAll('#starRating iconify-icon');
+        let currentRating = 0;
+        stars.forEach(star => {
+            star.addEventListener('click', () => { currentRating = parseInt(star.dataset.star); document.getElementById('fbRating').value = currentRating; updateStars(currentRating); });
+            star.addEventListener('mouseenter', () => updateStars(parseInt(star.dataset.star)));
+        });
+        document.getElementById('starRating').addEventListener('mouseleave', () => updateStars(currentRating));
+        function updateStars(r) { stars.forEach(s => { s.style.color = parseInt(s.dataset.star) <= r ? '#f59e0b' : '#3f3f46'; }); }
+
+        // ===== FEEDBACK =====
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fbName').value.trim(), email = document.getElementById('fbEmail').value.trim(),
+                  project = document.getElementById('fbProject').value, rating = parseInt(document.getElementById('fbRating').value),
+                  message = document.getElementById('fbMessage').value.trim();
+            if (!name || !message) { showToast('Please fill in all required fields.', 'error'); return; }
+            if (rating === 0) { showToast('Please select a star rating.', 'error'); return; }
+            let fbs = JSON.parse(localStorage.getItem('bow_feedbacks') || '[]');
+            fbs.unshift({ id: Date.now(), name, email, project, rating, message, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) });
+            localStorage.setItem('bow_feedbacks', JSON.stringify(fbs));
+            renderFeedbacks(); this.reset(); currentRating = 0; updateStars(0);
+            showToast('Thank you for your feedback! 🎉', 'success');
+        });
+
+        function renderFeedbacks() {
+            const fbs = JSON.parse(localStorage.getItem('bow_feedbacks') || '[]'), list = document.getElementById('feedbackList'),
+                  empty = document.getElementById('emptyFeedback'), countEl = document.getElementById('feedbackCount'),
+                  clearBtn = document.getElementById('clearFeedbackBtn');
+            countEl.textContent = `${fbs.length} review${fbs.length !== 1 ? 's' : ''}`;
+            if (!fbs.length) { list.innerHTML = ''; list.appendChild(empty); empty.style.display = 'block'; clearBtn.classList.add('hidden'); return; }
+            empty.style.display = 'none'; clearBtn.classList.remove('hidden');
+            list.innerHTML = fbs.map(fb => `<div class="feedback-card glass-panel rounded-lg p-5"><div class="flex items-start justify-between mb-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 text-sm font-semibold font-heading">${fb.name.charAt(0).toUpperCase()}</div><div><p class="text-sm font-semibold font-heading">${escapeHtml(fb.name)}</p><p class="text-[10px] text-zinc-600">${fb.date}${fb.project !== 'general' ? ' · ' + escapeHtml(fb.project) : ''}</p></div></div><button onclick="deleteFeedback(${fb.id})" class="text-zinc-700 hover:text-red-400 transition-colors duration-150"><iconify-icon icon="lucide:x" class="text-sm"></iconify-icon></button></div><div class="flex gap-0.5 mb-3">${Array(5).fill(0).map((_, i) => `<iconify-icon icon="lucide:star" class="text-xs" style="color:${i < fb.rating ? '#f59e0b' : '#3f3f46'}"></iconify-icon>`).join('')}</div><p class="text-sm text-zinc-400 font-light leading-relaxed">${escapeHtml(fb.message)}</p></div>`).join('');
+        }
+
+        function deleteFeedback(id) { let fbs = JSON.parse(localStorage.getItem('bow_feedbacks') || '[]'); fbs = fbs.filter(f => f.id !== id); localStorage.setItem('bow_feedbacks', JSON.stringify(fbs)); renderFeedbacks(); showToast('Feedback deleted.', 'info'); }
+        document.getElementById('clearFeedbackBtn').addEventListener('click', () => { localStorage.removeItem('bow_feedbacks'); renderFeedbacks(); showToast('All feedback cleared.', 'info'); });
+
+        // ===== IDEAS =====
+        document.getElementById('ideaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('ideaName').value.trim(), material = document.getElementById('ideaMaterial').value,
+                  title = document.getElementById('ideaTitle').value.trim(), desc = document.getElementById('ideaDescription').value.trim(),
+                  diff = document.querySelector('input[name="ideaDifficulty"]:checked').value;
+            if (!name || !material || !title || !desc) { showToast('Please fill in all required fields.', 'error'); return; }
+            let ideas = JSON.parse(localStorage.getItem('bow_ideas') || '[]');
+            ideas.unshift({ id: Date.now(), name, material, title, description: desc, difficulty: diff, image: ideaImageData, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), likes: 0, liked: false });
+            localStorage.setItem('bow_ideas', JSON.stringify(ideas));
+            renderIdeas(); this.reset(); ideaImageData = '';
+            const ph = document.querySelector('[data-slot="idea-image"]'); ph.style.backgroundImage = ''; ph.classList.remove('has-image');
+            document.querySelector('input[name="ideaDifficulty"][value="Easy"]').checked = true;
+            showToast('Your idea has been submitted! 🌟', 'success');
+        });
+
+        function renderIdeas() {
+            const ideas = JSON.parse(localStorage.getItem('bow_ideas') || '[]'), list = document.getElementById('ideaList'),
+                  empty = document.getElementById('emptyIdeas'), countEl = document.getElementById('ideaCount'),
+                  clearBtn = document.getElementById('clearIdeasBtn');
+            countEl.textContent = `${ideas.length} idea${ideas.length !== 1 ? 's' : ''}`;
+            if (!ideas.length) { list.innerHTML = ''; list.appendChild(empty); empty.style.display = 'block'; clearBtn.classList.add('hidden'); return; }
+            empty.style.display = 'none'; clearBtn.classList.remove('hidden');
+            list.innerHTML = ideas.map(i => `<div class="idea-card glass-panel rounded-lg p-5"><div class="flex items-start justify-between mb-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-400 text-sm font-semibold font-heading">${i.name.charAt(0).toUpperCase()}</div><div><p class="text-sm font-semibold font-heading">${escapeHtml(i.name)}</p><p class="text-[10px] text-zinc-600">${i.date}</p></div></div><div class="flex items-center gap-2"><button onclick="likeIdea(${i.id})" class="flex items-center gap-1 text-xs ${i.liked ? 'text-amber-500' : 'text-zinc-600'} hover:text-amber-500 transition-colors duration-150"><iconify-icon icon="lucide:heart" class="text-sm"></iconify-icon><span>${i.likes}</span></button><button onclick="deleteIdea(${i.id})" class="text-zinc-700 hover:text-red-400 transition-colors duration-150"><iconify-icon icon="lucide:x" class="text-sm"></iconify-icon></button></div></div><div class="flex flex-wrap items-center gap-2 mb-3"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full font-heading">${escapeHtml(i.material)}</span><span class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 border border-white/5 px-2.5 py-1 rounded-full font-heading">${escapeHtml(i.difficulty)}</span></div><h4 class="font-heading text-base font-semibold tracking-tight mb-2">${escapeHtml(i.title)}</h4><p class="text-sm text-zinc-500 font-light leading-relaxed">${escapeHtml(i.description)}</p>${i.image ? `<img src="${i.image}" class="mt-3 w-full h-32 object-cover rounded-lg" alt="Idea reference">` : ''}</div>`).join('');
+        }
+
+        function likeIdea(id) { let ideas = JSON.parse(localStorage.getItem('bow_ideas') || '[]'); const i = ideas.find(x => x.id === id); if (i) { i.liked ? (i.likes--, i.liked = false) : (i.likes++, i.liked = true); localStorage.setItem('bow_ideas', JSON.stringify(ideas)); renderIdeas(); } }
+        function deleteIdea(id) { let ideas = JSON.parse(localStorage.getItem('bow_ideas') || '[]'); ideas = ideas.filter(x => x.id !== id); localStorage.setItem('bow_ideas', JSON.stringify(ideas)); renderIdeas(); showToast('Idea deleted.', 'info'); }
+        document.getElementById('clearIdeasBtn').addEventListener('click', () => { localStorage.removeItem('bow_ideas'); renderIdeas(); showToast('All ideas cleared.', 'info'); });
+
+        // ===== FILTER =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active', 'border-amber-500', 'bg-amber-500/10', 'text-amber-500'); b.classList.add('border-white/10', 'text-zinc-400'); });
+                btn.classList.add('active', 'border-amber-500', 'bg-amber-500/10', 'text-amber-500'); btn.classList.remove('border-white/10', 'text-zinc-400');
+                const f = btn.dataset.filter;
+                document.querySelectorAll('.gallery-card').forEach(c => { c.style.display = (f === 'all' || c.dataset.category === f) ? 'block' : 'none'; if (f === 'all' || c.dataset.category === f) c.style.animation = 'fadeIn 400ms ease forwards'; });
+            });
+        });
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = parseInt(counter.dataset.target), duration = 2000, step = target / (duration / 16);
+                let current = 0;
+                const update = () => { current += step; if (current >= target) { counter.textContent = target + '+'; return; } counter.textContent = Math.floor(current); requestAnimationFrame(update); };
+                update();
+            });
+        }
+        const statsObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { animateCounters(); statsObserver.unobserve(entry.target); } }); }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(el => statsObserver.observe(el.parentElement.parentElement));
+
+        // ===== UTILITY =====
+        function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+        // ===== INIT =====
+        renderFeedbacks();
+        renderIdeas();
+    </script>
+</body>
+</html>
